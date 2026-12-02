@@ -3,7 +3,15 @@
     "title": "My Playlist",
     "prefixShow": true
   },
-  "shows": [],
+  "shows": [
+    {
+      "id": "1548604447",
+      "title": "The Ezra Klein Show",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ca/35/9dca35d8-e7d2-7e4f-63b5-c2ff4973a3f5/mza_16891544429738729361.jpg/600x600bb.jpg",
+      "feedUrl": "https://feeds.simplecast.com/kEKXbjuJ",
+      "addLatest": 1
+    }
+  ],
   "items": [],
   "orderStamp": 1796243443395
 }
