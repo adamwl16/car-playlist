@@ -45,6 +45,13 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/de/98/abde988e-2dba-a34a-cd73-ac91341f0399/mza_7021629692279892458.jpg/600x600bb.jpg",
       "feedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/0e563f45-9d14-4ce8-8ef0-ae32006cd7e7/0d4cc74d-fff7-4b89-8818-ae32006cd7f0/podcast.rss",
       "addLatest": 1
+    },
+    {
+      "id": "201671138",
+      "title": "This American Life",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fa/16/7d/fa167dfc-d04d-5676-fc83-ea4c2bc00e23/mza_16461113657293104053.png/600x600bb.jpg",
+      "feedUrl": "https://www.thisamericanlife.org/podcast/rss.xml",
+      "addLatest": 1
     }
   ],
   "items": [
