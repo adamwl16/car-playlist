@@ -191,7 +191,8 @@ function buildFeed(state, siteUrl) {
   const s = state.settings;
   const showById = new Map(state.shows.map((x) => [x.id, x]));
   const ready = state.items.filter((i) => i.url);
-  const art = s.artwork || (state.shows.find((x) => x.artwork) || {}).artwork || "";
+  // Apple wants square show art of at least 1400px; Apple's own image links can be resized in the URL.
+  const art = (s.artwork || (state.shows.find((x) => x.artwork) || {}).artwork || "").replace(/\/\d+x\d+bb\.(jpe?g|png)$/, "/3000x3000bb.$1");
   const n = ready.length;
   const base = state.orderStamp;
   const items = ready
@@ -222,7 +223,6 @@ function buildFeed(state, siteUrl) {
     <language>en-us</language>
     <itunes:type>serial</itunes:type>
     <itunes:author>${x(s.title)}</itunes:author>
-    <itunes:block>Yes</itunes:block>
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Leisure"/>${art ? `\n    <itunes:image href="${x(art)}"/>\n    <image><url>${x(art)}</url><title>${x(s.title)}</title><link>${x(siteUrl)}</link></image>` : ""}
 ${items}
