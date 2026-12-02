@@ -31,6 +31,13 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/18/96/eb/1896eb5a-9c37-dd13-7c3c-e556a1c3a4e9/mza_5560225135765822069.jpeg/600x600bb.jpg",
       "feedUrl": "https://feeds.megaphone.fm/UNDERSCORETALENTMANAGEMENT2466455927",
       "addLatest": 1
+    },
+    {
+      "id": "1171270672",
+      "title": "Twenty Thousand Hertz",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ad/dd/64/addd64d2-c2b1-4ff2-aa5f-0f5cc723f92b/mza_10710679716941336906.jpeg/600x600bb.jpg",
+      "feedUrl": "https://feed.20k.org",
+      "addLatest": 1
     }
   ],
   "items": [
