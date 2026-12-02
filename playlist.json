@@ -9,9 +9,23 @@
       "title": "The Ezra Klein Show",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ca/35/9dca35d8-e7d2-7e4f-63b5-c2ff4973a3f5/mza_16891544429738729361.jpg/600x600bb.jpg",
       "feedUrl": "https://feeds.simplecast.com/kEKXbjuJ",
-      "addLatest": 1
+      "lastSeen": 1796119200000
     }
   ],
-  "items": [],
-  "orderStamp": 1796243443395
+  "items": [
+    {
+      "id": "1548604447|a64e0f12-3539-47d7-af12-f8e60c9068ee",
+      "showId": "1548604447",
+      "guid": "a64e0f12-3539-47d7-af12-f8e60c9068ee",
+      "title": "My Favorite Novel About A.I. Isn’t Really About A.I.",
+      "url": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3026b665-46df-4d18-98e9-d1ce16bbb1df/episodes/12dc2262-a68d-4f82-a0bd-9c9a8da1db9f/audio/128/default.mp3?aid=rss_feed&awCollectionId=3026b665-46df-4d18-98e9-d1ce16bbb1df&awEpisodeId=12dc2262-a68d-4f82-a0bd-9c9a8da1db9f&feed=kEKXbjuJ",
+      "type": "audio/mpeg",
+      "length": "63846350",
+      "duration": "01:06:30",
+      "date": 1796119200000,
+      "image": "",
+      "description": "Kazuo Ishiguro is one of our great living novelists, a winner of a Nobel Prize in Literature and someone I’ve been hoping to have on the show for years. His novels — including “ Never Let Me Go ,” “ The Buried Giant ” and “ Klara and the Sun ” — take place in strange worlds filled with human clones, Arthurian dragons and sentient artificial intelligence. Yet all of his books get at the heart of what it means to be human: to live small-scale, intimate lives amid sweeping historical change. And they highlight what we might want to hold on to in our own overwhelming moment. In this conversation, we discuss what A.I. companions reveal about human relationships, whether it’s better for societies to remember or forget the traumas of the past and the question, as he has put it, of “what the hell is human love?” “Klara and the Sun” was just adapted into a film, and his new novel, “ Miss Lambert Steps Aboard Danger ,” will be coming out in March. Note: We’re going to be recording our year-end Ask Me Anything episode soon. If you have questions, please send them to ezrakleinshow@nytimes.com with the subject line “AMA.” Mentioned: “ Klara and the Sun ” by Kazuo Ishiguro “ The Buried Giant ” by Kazuo Ishiguro “ Never Let Me Go ” by Kazuo Ishiguro “ The Remains of the Day ” by Kazuo Ishiguro “ The Merge ” by Sam Altman Book Recommendations: “ The World of Yesterday ” by Stefan Zweig “ The Fortnight in September ” by R.C. Sherriff “ Frankenstein ” by Mary Shelley Thoughts? Guest suggestion"
+    }
+  ],
+  "orderStamp": 1796244411391
 }
