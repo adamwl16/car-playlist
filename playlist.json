@@ -66,6 +66,13 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/80/6b/34/806b348f-a544-08b2-5370-e9639e967a67/mza_17989489965136474242.jpeg/600x600bb.jpg",
       "feedUrl": "https://feeds.simplecast.com/lQwwDIs1",
       "addLatest": 1
+    },
+    {
+      "id": "1753117762",
+      "title": "Shell Game",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/33/e7/c1/33e7c1d0-ad96-2ba3-21f9-53ccd157a464/mza_11194404909214459460.jpg/600x600bb.jpg",
+      "feedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/d3d3abca-191a-4010-8160-b3530112d393/c639b22c-ee8c-43dd-86c1-b3530112d3a3/podcast.rss",
+      "addLatest": 1
     }
   ],
   "items": [
