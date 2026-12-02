@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Car Playlist</title>
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#f3f5f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column like a phone app, sticky header with tabs, list rows with a drag grip on the left. */
+:root {
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --ink: #142320;
+  --muted: #5d6f6b;
+  --line: #dde4e2;
+  --accent: #0d7a6b;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcefeb;
+  --danger: #b4372f;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1514; --surface: #172120; --ink: #e6efed; --muted: #92a5a1; --line: #263533;
+    --accent: #3fc1ad; --accent-ink: #062521; --accent-soft: #17332f; --danger: #ef7b72; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1514; --surface: #172120; --ink: #e6efed; --muted: #92a5a1; --line: #263533;
+  --accent: #3fc1ad; --accent-ink: #062521; --accent-soft: #17332f; --danger: #ef7b72; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font: 16px/1.45 var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 640px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topline { display: flex; align-items: center; gap: 12px; padding-block: 14px 10px; }
+.cover { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 18px var(--font-display); flex: none; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+h1 { font: 700 1.35rem/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); font-size: .85rem; }
+.tabs { display: flex; gap: 4px; padding-bottom: 10px; }
+.tab { flex: 1; border: 0; background: transparent; padding: 8px 0; border-radius: 999px; font-weight: 600; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--accent-soft); color: var(--ink); }
+
+main { padding-block: 14px 80px; }
+section[hidden] { display: none; }
+.bar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; }
+.hint { color: var(--muted); font-size: .85rem; margin: 0; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.danger { color: var(--danger); }
+.btn:disabled { opacity: .5; }
+
+.list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 4px; border-top: 1px solid var(--line); background: var(--surface); min-height: 64px; }
+.row:first-child { border-top: 0; }
+.grip { width: 36px; align-self: stretch; display: grid; place-items: center; color: var(--muted); touch-action: none; cursor: grab; flex: none; border: 0; background: none; }
+.num { font: 600 .8rem var(--font-body); color: var(--muted); width: 1.6em; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.art { width: 46px; height: 46px; border-radius: 8px; flex: none; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 700 15px var(--font-display); overflow: hidden; }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.meta { flex: 1; min-width: 0; }
+.t { font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.s { color: var(--muted); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x { border: 0; background: none; width: 40px; height: 40px; border-radius: 50%; color: var(--muted); font-size: 20px; flex: none; }
+.x:hover { color: var(--danger); background: var(--accent-soft); }
+.sortable-ghost { opacity: .35; }
+.sortable-chosen { box-shadow: 0 6px 18px rgb(0 0 0 / .15); }
+.empty { padding: 28px 18px; text-align: center; color: var(--muted); }
+.empty b { color: var(--ink); display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 4px; }
+
+.search { display: flex; gap: 8px; margin-bottom: 12px; }
+.search input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; }
+h2 { font: 700 1.05rem var(--font-display); margin: 22px 0 8px; }
+.row .btn { flex: none; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; margin-bottom: 12px; }
+.card label { font-weight: 600; font-size: .9rem; }
+.card input[type=text] { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 9px 11px; width: 100%; }
+.copyline { display: flex; gap: 8px; align-items: center; }
+.copyline code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: .8rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.qr { background: #fff; padding: 10px; border-radius: 10px; width: max-content; }
+.check { display: flex; gap: 10px; align-items: center; font-weight: 500 !important; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+.sheet-bg { position: fixed; inset: 0; background: rgb(0 0 0 / .4); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--bg); width: 100%; max-width: 640px; max-height: 85vh; border-radius: 18px 18px 0 0; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
+.sheet-head h3 { margin: 0; font: 700 1.1rem var(--font-display); min-width: 0; }
+.sheet-body { overflow: auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+.dialog { background: var(--surface); border-radius: 16px; padding: 18px; margin: auto 16px; max-width: 380px; display: grid; gap: 14px; }
+.sheet-bg.center { align-items: center; }
+.dialog p { margin: 0; }
+.dialog .acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: .9rem; z-index: 30; max-width: calc(100% - 32px); text-align: center; }
+
+.login { max-width: 360px; margin: 18vh auto 0; display: grid; gap: 14px; text-align: center; }
+.login input { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px; text-align: center; font-size: 1.1rem; }
+.err { color: var(--danger); font-size: .9rem; min-height: 1.2em; }
+.demo-flag { background: var(--accent-soft); color: var(--ink); font-size: .8rem; padding: 6px 10px; border-radius: 8px; margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<!--DEMO-->
+<div id="loginView" class="wrap" hidden>
+  <form class="login" id="loginForm">
+    <div class="cover" style="margin:auto;width:64px;height:64px;font-size:26px">▶</div>
+    <h1>Car Playlist</h1>
+    <p class="hint">Paste your GitHub access token (the one you made during setup). You'll stay logged in on this phone.</p>
+    <input id="code" type="password" autocomplete="current-password" placeholder="github_pat_…" aria-label="GitHub access token">
+    <input id="repoName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-name/car-playlist" aria-label="Repository (owner/name)">
+    <button class="btn primary" type="submit">Log in</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<div id="appView" hidden>
+  <header>
+    <div class="wrap">
+      <div class="topline">
+        <div class="cover" id="cover">▶</div>
+        <div style="min-width:0">
+          <h1 id="title">My Playlist</h1>
+          <div class="sub" id="summary"></div>
+          <div class="sub" id="status"></div>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-playlist" aria-selected="true" data-view="playlist">Playlist</button>
+        <button class="tab" role="tab" id="tab-shows" aria-selected="false" data-view="shows">Shows</button>
+        <button class="tab" role="tab" id="tab-settings" aria-selected="false" data-view="settings">Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="view-playlist">
+      <div class="bar">
+        <p class="hint">Drag ⠿ to reorder. Plays top to bottom.</p>
+        <button class="btn" id="refreshBtn">Check for new episodes</button>
+      </div>
+      <ul class="list" id="episodes"></ul>
+    </section>
+
+    <section id="view-shows" hidden>
+      <form class="search" id="searchForm">
+        <input id="q" type="search" placeholder="Search Apple Podcasts" aria-label="Search Apple Podcasts" autocomplete="off">
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <ul class="list" id="results" hidden></ul>
+      <h2>Your shows</h2>
+      <p class="hint" style="margin-bottom:8px">New episodes from these shows are added to the bottom of the playlist automatically.</p>
+      <ul class="list" id="shows"></ul>
+    </section>
+
+    <section id="view-settings" hidden>
+      <div class="card">
+        <label>Add to Apple Podcasts</label>
+        <p class="hint">In Apple Podcasts on your iPhone: Library → ⋯ (top right) → <b>Follow a Show by URL</b>, then paste this. It syncs to the car through your Apple ID.</p>
+        <div class="copyline"><code id="feedUrl"></code><button class="btn" id="copyFeed">Copy</button></div>
+      </div>
+      <div class="card">
+        <label for="setTitle">Playlist name</label>
+        <input type="text" id="setTitle" maxlength="120">
+        <label class="check"><input type="checkbox" id="setPrefix"> Put the show name in front of each episode title</label>
+        <div><button class="btn primary" id="saveSettings">Save</button></div>
+      </div>
+      <div class="card">
+        <label>Log in on another phone</label>
+        <p class="hint">Scan this with the other phone's camera. It contains your access token, so anyone who scans it can edit your playlist. Keep it to yourself.</p>
+        <div class="qr" id="qr"></div>
+        <div><button class="btn" id="logoutBtn">Log out of this phone</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="sheet" class="sheet-bg" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let state = null;
+  let sortable = null;
+
+  // ---------- storage: your GitHub repo ----------
+  // The page reads and writes playlist.json in your repo with your access token.
+  // A GitHub Action (update.yml) then fetches the shows and publishes feed.xml.
+  const LS = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  const siteBase = location.origin + location.pathname.replace(/[^/]*$/, "");
+  function guessRepo() {
+    const h = location.hostname;
+    if (!h.endsWith(".github.io")) return "";
+    const owner = h.split(".")[0];
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    return owner + "/" + (seg && !seg.includes(".") ? seg : owner + ".github.io");
+  }
+  // A login link (from the QR code) carries the token after #login=
+  if (location.hash.startsWith("#login=")) {
+    LS.set("pl_token", decodeURIComponent(location.hash.slice(7)));
+    if (!LS.get("pl_repo") && guessRepo()) LS.set("pl_repo", guessRepo());
+    history.replaceState(null, "", location.pathname);
+  }
+  function logout() { LS.del("pl_token"); showLogin(); }
+
+  async function gh(path, opts = {}) {
+    const token = LS.get("pl_token");
+    if (!token) { showLogin(); throw new Error("Please log in"); }
+    const r = await fetch("https://api.github.com" + path, {
+      ...opts,
+      cache: "no-store",
+      headers: { authorization: "Bearer " + token, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", ...(opts.body ? { "content-type": "application/json" } : {}) },
+    });
+    if (r.status === 401) { LS.del("pl_token"); showLogin(); throw new Error("Your token was rejected. It may have expired. Log in with a new one."); }
+    return r;
+  }
+  const repo = () => LS.get("pl_repo") || guessRepo();
+
+  function b64decode(b64) {
+    const bin = atob(b64.replace(/\s/g, ""));
+    return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+  }
+  function b64encode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function blank() { return { settings: { title: "My Playlist", prefixShow: true }, shows: [], items: [], orderStamp: Date.now() }; }
+
+  async function readPlaylist() {
+    const r = await gh(`/repos/${repo()}/contents/playlist.json`);
+    if (r.status === 404) return { data: blank(), sha: null };
+    if (!r.ok) throw new Error("Couldn't read your playlist from GitHub (" + r.status + ")");
+    const j = await r.json();
+    const data = JSON.parse(b64decode(j.content));
+    return { data: { ...blank(), ...data, settings: { ...blank().settings, ...(data.settings || {}) } }, sha: j.sha };
+  }
+  // Re-reads before every save, so an edit never overwrites new episodes the Action just added.
+  async function savePlaylist(mutate, message) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { data, sha } = await readPlaylist();
+      mutate(data);
+      const r = await gh(`/repos/${repo()}/contents/playlist.json`, {
+        method: "PUT",
+        body: JSON.stringify({ message, content: b64encode(JSON.stringify(data, null, 2) + "\n"), ...(sha ? { sha } : {}) }),
+      });
+      if (r.ok) return data;
+      if (r.status !== 409 && r.status !== 422) {
+        const j = await r.json().catch(() => ({}));
+        throw new Error(r.status === 403 || r.status === 404 ? "Your token can't save to this repo. It needs Contents: Read and write." : j.message || "Save failed (" + r.status + ")");
+      }
+    }
+    throw new Error("Couldn't save because the playlist kept changing. Try again.");
+  }
+
+  function view(d) {
+    const showById = new Map(d.shows.map((s) => [s.id, s]));
+    return {
+      settings: d.settings,
+      feedUrl: siteBase + "feed.xml",
+      loginUrl: siteBase + "#login=" + encodeURIComponent(LS.get("pl_token") || ""),
+      shows: d.shows.map((s) => ({ id: s.id, title: s.title, artwork: s.artwork, count: d.items.filter((i) => i.showId === s.id).length, pending: s.lastSeen == null })),
+      episodes: d.items.map((e) => ({
+        id: e.id, title: e.title, showId: e.showId,
+        showTitle: (showById.get(e.showId) || {}).title || "",
+        artwork: e.image || (showById.get(e.showId) || {}).artwork || "",
+        date: e.date, duration: e.duration, pending: !e.url,
+      })),
+    };
+  }
+
+  function itunesSearch(q) {
+    return new Promise((resolve, reject) => {
+      const cb = "itunes_cb_" + Date.now();
+      const s = document.createElement("script");
+      const done = () => { delete window[cb]; s.remove(); clearTimeout(t); };
+      const t = setTimeout(() => { done(); reject(new Error("Apple search didn't answer. Try again.")); }, 15000);
+      window[cb] = (data) => { done(); resolve(data); };
+      s.onerror = () => { done(); reject(new Error("Apple search didn't answer. Try again.")); };
+      s.src = "https://itunes.apple.com/search?media=podcast&entity=podcast&limit=20&term=" + encodeURIComponent(q) + "&callback=" + cb;
+      document.head.appendChild(s);
+    });
+  }
+  const safeName = (id) => String(id).replace(/[^A-Za-z0-9_-]/g, "_");
+
+  // Same routes the page always used, answered from GitHub instead of a server.
+  async function api(method, path, body) {
+    if (window.MOCK_API) return window.MOCK_API(method, path, body);
+    const u = new URL(path, location.href);
+    const p = u.pathname;
+    let m;
+    if (p === "/api/login") {
+      const token = String(body.code || "").trim();
+      const name = String(body.repo || "").trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "") || guessRepo();
+      if (!token) throw new Error("Paste your token first.");
+      if (!/^[\w.-]+\/[\w.-]+$/.test(name)) throw new Error("Enter the repository as owner/name, like your-name/car-playlist.");
+      LS.set("pl_token", token); LS.set("pl_repo", name);
+      const r = await gh(`/repos/${name}`).catch(() => { throw new Error("GitHub didn't accept that token. Check that you copied all of it."); });
+      if (!r.ok) { LS.del("pl_token"); throw new Error(r.status === 404 ? `Couldn't find ${name} with that token. Check the token was given access to this repository.` : "GitHub said no (" + r.status + ")."); }
+      const j = await r.json();
+      if (j.permissions && !j.permissions.push) { LS.del("pl_token"); throw new Error("That token can read the repo but not save to it. Give it Contents: Read and write."); }
+      return { ok: true };
+    }
+    if (p === "/api/state") return view((await readPlaylist()).data);
+    if (p === "/api/search") {
+      const data = await itunesSearch(u.searchParams.get("q") || "");
+      return { results: (data.results || []).filter((x) => x.feedUrl).map((x) => ({ id: String(x.collectionId), title: x.collectionName, author: x.artistName, artwork: x.artworkUrl600 || x.artworkUrl100 || "", feedUrl: x.feedUrl })) };
+    }
+    if (p === "/api/shows" && method === "POST") {
+      const d = await savePlaylist((s) => {
+        if (!s.shows.some((x) => x.id === body.id || x.feedUrl === body.feedUrl)) s.shows.push({ id: body.id, title: body.title, artwork: body.artwork, feedUrl: body.feedUrl, addLatest: body.addLatest ?? 1 });
+      }, "Add show: " + body.title);
+      reloadSoon();
+      return view(d);
+    }
+    if ((m = p.match(/^\/api\/shows\/([^/]+)\/episodes$/))) {
+      const id = decodeURIComponent(m[1]);
+      const r = await fetch(siteBase + "episodes/" + safeName(id) + ".json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("This show's episode list isn't ready yet. Give it a couple of minutes.");
+      const j = await r.json();
+      const inList = new Set((state ? state.episodes : []).filter((e) => e.showId === id).map((e) => e.id));
+      return { show: j.show, episodes: j.episodes.map((e) => ({ ...e, inPlaylist: inList.has(id + "|" + e.guid) })) };
+    }
+    if ((m = p.match(/^\/api\/shows\/([^/]+)$/)) && method === "DELETE") {
+      const id = decodeURIComponent(m[1]);
+      return view(await savePlaylist((s) => { s.shows = s.shows.filter((x) => x.id !== id); s.items = s.items.filter((i) => i.showId !== id); s.orderStamp = Date.now(); }, "Remove show"));
+    }
+    if (p === "/api/episodes" && method === "POST") {
+      const r = await fetch(siteBase + "episodes/" + safeName(body.showId) + ".json?t=" + Date.now(), { cache: "no-store" });
+      const ep = r.ok ? (await r.json()).episodes.find((e) => e.guid === body.guid) : null;
+      const d = await savePlaylist((s) => {
+        const id = body.showId + "|" + body.guid;
+        if (!s.items.some((i) => i.id === id)) s.items.push({ id, showId: body.showId, guid: body.guid, title: ep ? ep.title : "New episode", date: ep && ep.date, duration: ep && ep.duration });
+        s.orderStamp = Date.now();
+      }, "Add episode");
+      reloadSoon();
+      return view(d);
+    }
+    if ((m = p.match(/^\/api\/episodes\/(.+)$/)) && method === "DELETE") {
+      const id = decodeURIComponent(m[1]);
+      return view(await savePlaylist((s) => { s.items = s.items.filter((i) => i.id !== id); s.orderStamp = Date.now(); }, "Remove episode"));
+    }
+    if (p === "/api/order") {
+      return view(await savePlaylist((s) => {
+        const pos = new Map(body.ids.map((id, i) => [id, i]));
+        s.items.sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e9) - (pos.has(b.id) ? pos.get(b.id) : 1e9));
+        s.orderStamp = Date.now();
+      }, "Reorder playlist"));
+    }
+    if (p === "/api/settings") {
+      return view(await savePlaylist((s) => { if (body.title && body.title.trim()) s.settings.title = body.title.trim().slice(0, 120); s.settings.prefixShow = !!body.prefixShow; }, "Update settings"));
+    }
+    if (p === "/api/refresh") {
+      const r = await gh(`/repos/${repo()}/actions/workflows/update.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main" }) });
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 404 ? "Your token can't start the check. Give it Actions: Read and write, or just wait: it runs every 30 minutes." : "Couldn't start the check (" + r.status + ")");
+      return { ...state, started: true };
+    }
+    throw new Error("Unknown action");
+  }
+
+  // After a change, the feed rebuild takes a minute or two. Quietly refresh the list then.
+  let reloadTimers = [];
+  function reloadSoon() {
+    if (window.MOCK_API) return;
+    reloadTimers.forEach(clearTimeout);
+    reloadTimers = [75, 150].map((s) => setTimeout(() => { api("GET", "/api/state").then(render).catch(() => {}); loadStatus(); }, s * 1000));
+  }
+  async function loadStatus() {
+    const el = $("status");
+    if (window.MOCK_API) { el.textContent = "Feed updated 4 min ago"; return; }
+    try {
+      const r = await fetch(siteBase + "status.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) { el.textContent = "Feed not built yet"; return; }
+      const j = await r.json();
+      const mins = Math.round((Date.now() - j.builtAt) / 60000);
+      el.textContent = "Feed updated " + (mins < 1 ? "just now" : mins < 60 ? mins + " min ago" : Math.round(mins / 60) + " hr ago") + (Object.keys(j.errors || {}).length ? " · a show's feed failed to load" : "");
+    } catch (e) { el.textContent = ""; }
+  }
+
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function initials(s) { return esc((String(s || "?").match(/\b\w/g) || ["?"]).slice(0, 2).join("").toUpperCase()); }
+  function art(url, name) {
+    const fallback = initials(name);
+    return url ? `<div class="art"><img src="${esc(url)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${fallback}'"></div>` : `<div class="art">${fallback}</div>`;
+  }
+  function fmtDuration(d) {
+    if (!d) return "";
+    let secs = /^\d+$/.test(d) ? +d : d.split(":").reduce((a, b) => a * 60 + (+b || 0), 0);
+    if (!secs) return "";
+    const h = Math.floor(secs / 3600), m = Math.round((secs % 3600) / 60);
+    return h ? `${h} hr ${m} min` : `${m} min`;
+  }
+  function fmtDate(ms) { return ms ? new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric", year: new Date(ms).getFullYear() === new Date().getFullYear() ? undefined : "numeric" }) : ""; }
+  function totalTime(eps) {
+    let secs = 0;
+    for (const e of eps) { const d = e.duration || ""; secs += /^\d+$/.test(d) ? +d : d.split(":").reduce((a, b) => a * 60 + (+b || 0), 0); }
+    const h = Math.floor(secs / 3600), m = Math.round((secs % 3600) / 60);
+    return secs ? (h ? ` · ${h} hr ${m} min` : ` · ${m} min`) : "";
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2600);
+  }
+  async function run(fn, okMsg) {
+    try { const r = await fn(); if (okMsg) toast(okMsg); return r; }
+    catch (e) { toast(e.message); }
+  }
+
+  function confirmBox(text, yesLabel) {
+    return new Promise((resolve) => {
+      const s = $("sheet");
+      s.className = "sheet-bg center";
+      s.innerHTML = `<div class="dialog" role="dialog" aria-modal="true"><p>${esc(text)}</p><div class="acts"><button class="btn" data-a="no">Cancel</button><button class="btn primary" data-a="yes">${esc(yesLabel)}</button></div></div>`;
+      s.hidden = false;
+      s.onclick = (ev) => {
+        const a = ev.target.dataset.a || (ev.target === s ? "no" : null);
+        if (!a) return;
+        s.hidden = true; s.onclick = null; resolve(a === "yes");
+      };
+    });
+  }
+
+  // ---------- views ----------
+  function showLogin() { $("appView").hidden = true; $("loginView").hidden = false; if (!$("repoName").value) $("repoName").value = LS.get("pl_repo") || guessRepo(); setTimeout(() => $("code").focus(), 50); }
+  function showApp() { $("loginView").hidden = true; $("appView").hidden = false; }
+
+  function setView(name) {
+    for (const v of ["playlist", "shows", "settings"]) {
+      $("view-" + v).hidden = v !== name;
+      $("tab-" + v).setAttribute("aria-selected", String(v === name));
+    }
+    try { localStorage.setItem("pl_view", name); } catch (e) {}
+    window.scrollTo(0, 0);
+    if (name === "settings") renderSettings();
+  }
+
+  function render(s) {
+    state = s;
+    const eps = s.episodes;
+    $("title").textContent = s.settings.title;
+    $("summary").textContent = `${eps.length} episode${eps.length === 1 ? "" : "s"}${totalTime(eps)} · ${s.shows.length} show${s.shows.length === 1 ? "" : "s"}`;
+    const coverArt = s.settings.artwork || (s.shows[0] && s.shows[0].artwork);
+    $("cover").innerHTML = coverArt ? `<img src="${esc(coverArt)}" alt="" onerror="this.parentNode.textContent='▶'">` : "▶";
+
+    $("episodes").innerHTML = eps.length
+      ? eps.map((e, i) => `<li class="row" data-id="${esc(e.id)}">
+          <button class="grip" aria-label="Drag to reorder" title="Drag to reorder"><svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor"><circle cx="4" cy="4" r="1.7"/><circle cx="10" cy="4" r="1.7"/><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="4" cy="16" r="1.7"/><circle cx="10" cy="16" r="1.7"/></svg></button>
+          <span class="num">${i + 1}</span>
+          ${art(e.artwork, e.showTitle)}
+          <div class="meta"><div class="t">${esc(e.title)}</div><div class="s">${e.pending ? "<b>Adding to feed…</b> · " : ""}${esc(e.showTitle)}${e.duration ? " · " + fmtDuration(e.duration) : ""}${e.date ? " · " + fmtDate(e.date) : ""}</div></div>
+          <button class="x" data-remove="${esc(e.id)}" aria-label="Remove ${esc(e.title)}">×</button>
+        </li>`).join("")
+      : `<li class="empty"><b>Your playlist is empty</b>Go to Shows, search for a podcast and add it. Its newest episode lands here.</li>`;
+
+    if (sortable) sortable.destroy();
+    if (eps.length && window.Sortable) {
+      sortable = Sortable.create($("episodes"), {
+        handle: ".grip", animation: 150, ghostClass: "sortable-ghost", chosenClass: "sortable-chosen",
+        onEnd: async (ev) => {
+          if (ev.oldIndex === ev.newIndex) return;
+          const ids = [...$("episodes").children].map((li) => li.dataset.id);
+          const r = await run(() => api("PUT", "/api/order", { ids }));
+          if (r) render(r); else load();
+        },
+      });
+    }
+
+    $("shows").innerHTML = s.shows.length
+      ? s.shows.map((sh) => `<li class="row" style="padding-left:10px">
+          ${art(sh.artwork, sh.title)}
+          <div class="meta"><div class="t">${esc(sh.title)}</div><div class="s">${sh.pending ? "Getting episodes…" : sh.count + " in playlist"}</div></div>
+          <button class="btn" data-browse="${esc(sh.id)}">Episodes</button>
+          <button class="x" data-unfollow="${esc(sh.id)}" aria-label="Remove ${esc(sh.title)}">×</button>
+        </li>`).join("")
+      : `<li class="empty"><b>No shows yet</b>Search above to add your first one.</li>`;
+  }
+
+  function renderSettings() {
+    if (!state) return;
+    $("feedUrl").textContent = state.feedUrl;
+    $("setTitle").value = state.settings.title;
+    $("setPrefix").checked = !!state.settings.prefixShow;
+    const qr = $("qr"); qr.innerHTML = "";
+    if (window.QRCode && state.loginUrl) new QRCode(qr, { text: state.loginUrl, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M });
+  }
+
+  async function load() {
+    try { render(await api("GET", "/api/state")); showApp(); loadStatus(); } catch (e) { if (!$("loginView").hidden) return; toast(e.message); }
+  }
+
+  // ---------- events ----------
+  document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+
+  $("loginForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault(); $("loginErr").textContent = "";
+    try { await api("POST", "/api/login", { code: $("code").value, repo: $("repoName").value }); $("code").value = ""; await load(); }
+    catch (e) { $("loginErr").textContent = e.message; }
+  });
+
+  $("episodes").addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-remove]"); if (!b) return;
+    const r = await run(() => api("DELETE", "/api/episodes/" + encodeURIComponent(b.dataset.remove)), "Removed from playlist");
+    if (r) render(r);
+  });
+
+  $("refreshBtn").addEventListener("click", async () => {
+    const btn = $("refreshBtn"); btn.disabled = true; btn.textContent = "Checking…";
+    const r = await run(() => api("POST", "/api/refresh"));
+    btn.disabled = false; btn.textContent = "Check for new episodes";
+    if (r) { render(r); toast(r.started ? "Checking now. New episodes show up in a minute or two." : r.added ? `Added ${r.added} new episode${r.added === 1 ? "" : "s"}` : "No new episodes yet"); if (r.started) reloadSoon(); }
+  });
+
+  let lastResults = [];
+  $("searchForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const q = $("q").value.trim(); if (!q) return;
+    const list = $("results"); list.hidden = false; list.innerHTML = `<li class="empty">Searching…</li>`;
+    const r = await run(() => api("GET", "/api/search?q=" + encodeURIComponent(q)));
+    lastResults = (r && r.results) || [];
+    const have = new Set((state ? state.shows : []).map((s) => s.id));
+    list.innerHTML = lastResults.length
+      ? lastResults.map((x, i) => `<li class="row" style="padding-left:10px">${art(x.artwork, x.title)}
+          <div class="meta"><div class="t">${esc(x.title)}</div><div class="s">${esc(x.author)}</div></div>
+          ${have.has(x.id) ? `<button class="btn" disabled>Added</button>` : `<button class="btn primary" data-add="${i}">Add</button>`}</li>`).join("")
+      : `<li class="empty">No podcasts found for “${esc(q)}”.</li>`;
+  });
+
+  $("results").addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-add]"); if (!b) return;
+    const x = lastResults[+b.dataset.add];
+    b.disabled = true; b.textContent = "Adding…";
+    const r = await run(() => api("POST", "/api/shows", { id: x.id, title: x.title, artwork: x.artwork, feedUrl: x.feedUrl, addLatest: 1 }), `Added ${x.title}. Its newest episode joins the playlist in a minute or two.`);
+    if (r) { render(r); b.textContent = "Added"; } else { b.disabled = false; b.textContent = "Add"; }
+  });
+
+  $("shows").addEventListener("click", async (ev) => {
+    const un = ev.target.closest("[data-unfollow]");
+    if (un) {
+      const sh = state.shows.find((s) => s.id === un.dataset.unfollow);
+      const ok = await confirmBox(`Remove ${sh.title}? Its ${sh.count} episode${sh.count === 1 ? "" : "s"} will also leave your playlist, and new ones will stop being added.`, "Remove show");
+      if (!ok) return;
+      const r = await run(() => api("DELETE", "/api/shows/" + encodeURIComponent(sh.id)), "Show removed");
+      if (r) render(r);
+      return;
+    }
+    const br = ev.target.closest("[data-browse]");
+    if (br) openEpisodes(br.dataset.browse);
+  });
+
+  async function openEpisodes(showId) {
+    const sh = state.shows.find((s) => s.id === showId);
+    const s = $("sheet");
+    s.className = "sheet-bg";
+    s.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-head"><h3>${esc(sh.title)}</h3><button class="btn" data-close>Done</button></div><div class="sheet-body"><p class="hint" style="margin:0 0 10px">Add older episodes to the bottom of your playlist.</p><ul class="list" id="sheetList"><li class="empty">Loading episodes…</li></ul></div></div>`;
+    s.hidden = false;
+    s.onclick = async (ev) => {
+      if (ev.target === s || ev.target.closest("[data-close]")) { s.hidden = true; s.onclick = null; return; }
+      const add = ev.target.closest("[data-guid]");
+      if (add) {
+        add.disabled = true; add.textContent = "Adding…";
+        const r = await run(() => api("POST", "/api/episodes", { showId, guid: add.dataset.guid }), "Added to playlist");
+        if (r) { render(r); add.textContent = "Added"; add.className = "btn"; } else { add.disabled = false; add.textContent = "Add"; }
+      }
+    };
+    const r = await run(() => api("GET", `/api/shows/${encodeURIComponent(showId)}/episodes`));
+    const list = $("sheetList"); if (!list) return;
+    if (!r) { list.innerHTML = `<li class="empty">Couldn't load this show's episodes.</li>`; return; }
+    list.innerHTML = r.episodes.map((e) => `<li class="row" style="padding-left:12px"><div class="meta"><div class="t">${esc(e.title)}</div><div class="s">${fmtDate(e.date)}${e.duration ? " · " + fmtDuration(e.duration) : ""}</div></div>
+      ${e.inPlaylist ? `<button class="btn" disabled>Added</button>` : `<button class="btn primary" data-guid="${esc(e.guid)}">Add</button>`}</li>`).join("") || `<li class="empty">No episodes found.</li>`;
+  }
+
+  $("copyFeed").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(state.feedUrl); toast("Feed link copied"); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("feedUrl")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Selected. Copy it from the menu."); }
+  });
+  $("saveSettings").addEventListener("click", async () => {
+    const r = await run(() => api("PUT", "/api/settings", { title: $("setTitle").value, prefixShow: $("setPrefix").checked }), "Saved");
+    if (r) render(r);
+  });
+  $("logoutBtn").addEventListener("click", () => { if (window.MOCK_API) return toast("This is a demo, so there's nothing to log out of"); logout(); });
+
+  let startView = "playlist";
+  try { startView = localStorage.getItem("pl_view") || "playlist"; } catch (e) {}
+  setView(startView);
+  load();
+})();
+</script>
+</body>
+</html>
