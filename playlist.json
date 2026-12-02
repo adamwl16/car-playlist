@@ -73,6 +73,13 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/33/e7/c1/33e7c1d0-ad96-2ba3-21f9-53ccd157a464/mza_11194404909214459460.jpg/600x600bb.jpg",
       "feedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/d3d3abca-191a-4010-8160-b3530112d393/c639b22c-ee8c-43dd-86c1-b3530112d3a3/podcast.rss",
       "addLatest": 1
+    },
+    {
+      "id": "1738121304",
+      "title": "The Lonely Island and Seth Meyers Podcast",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a4/9a/19/a49a1945-d52b-4f28-9ced-f9447b3f3ac0/mza_10728121607275949694.jpg/600x600bb.jpg",
+      "feedUrl": "https://feeds.acast.com/public/shows/6a47d3ed5ef16cb8040a8c6e",
+      "addLatest": 1
     }
   ],
   "items": [
