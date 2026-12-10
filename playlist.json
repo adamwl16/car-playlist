@@ -44,7 +44,7 @@
       "title": "Revisionist History",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/de/98/abde988e-2dba-a34a-cd73-ac91341f0399/mza_7021629692279892458.jpg/600x600bb.jpg",
       "feedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/0e563f45-9d14-4ce8-8ef0-ae32006cd7e7/0d4cc74d-fff7-4b89-8818-ae32006cd7f0/podcast.rss",
-      "lastSeen": 1795680000000
+      "lastSeen": 1796889600000
     },
     {
       "id": "201671138",
@@ -86,7 +86,7 @@
       "title": "What Trump Can Teach Us About Con Law",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7a/03/ae/7a03ae3d-5378-e607-ccc6-a83466560a69/mza_4634161741134421203.jpg/600x600bb.jpg",
       "feedUrl": "https://feeds.simplecast.com/jZLi00b4",
-      "lastSeen": 1794945600000
+      "lastSeen": 1796850000000
     }
   ],
   "items": [
@@ -453,7 +453,33 @@
       "date": 1796814000000,
       "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/d3d3abca-191a-4010-8160-b3530112d393/e623cd12-c4ee-4e0c-aeae-b51b002e3141/image.jpg?t=1796825503&size=Large",
       "description": "After submerging you deep into the swamps of AI-generated audio this season, we wanted to offer up a kind of cleanser: a very human podcast. So we're excited to share an episode from Heavyweight, Evan's favorite show. Hosted by Jonathan Goldstein, Heavyweight creates space for difficult conversations and resolving long-standing regrets and unanswered questions. Balancing humor and empathy, Jonathan helps his subjects pinpoint the moment things went wrong and joins them on a quest to make them right. This episode features Dan, who somehow talked his way into a job as the batting coach from La Fortitudo, a leading professional baseball team in Italy. Dan was highly unqualified for the job and the team went on to have its worst season in history. Thirty years later, Dan decides it's time to find his old teammates and tell them the truth. Find Heavyweight wherever you get your podcasts. See omnystudio.com/listener for privacy information."
+    },
+    {
+      "id": "1119389968|85fae779-036a-4624-8400-b51c002d0a4d",
+      "showId": "1119389968",
+      "guid": "85fae779-036a-4624-8400-b51c002d0a4d",
+      "title": "Father Christmas",
+      "url": "https://pdrl.fm/ebe9fc/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/0e563f45-9d14-4ce8-8ef0-ae32006cd7e7/85fae779-036a-4624-8400-b51c002d0a4d/audio.mp3?utm_source=Podcast&in_playlist=0d4cc74d-fff7-4b89-8818-ae32006cd7f0",
+      "type": "audio/mpeg",
+      "length": "35849361",
+      "duration": "2235",
+      "date": 1796889600000,
+      "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/0e563f45-9d14-4ce8-8ef0-ae32006cd7e7/85fae779-036a-4624-8400-b51c002d0a4d/image.jpg?t=1796871303&size=Large",
+      "description": "In a little town in Michigan, there is a school where people go to learn how to become Santa Claus. This week, Ben enrolls in Santa school and confronts some complicated feelings about belief and fatherhood. See omnystudio.com/listener for privacy information."
+    },
+    {
+      "id": "1242537529|4f51471b-130f-4404-974d-c645f812b9cc",
+      "showId": "1242537529",
+      "guid": "4f51471b-130f-4404-974d-c645f812b9cc",
+      "title": "Kill Bill",
+      "url": "https://dts.podtrac.com/redirect.mp3/stitcher.simplecastaudio.com/c80b603a-35e1-4531-9f82-ac7d54df004d/episodes/20ebf798-2d0d-48e6-b1d6-34eaaaeddda2/audio/128/default.mp3?aid=rss_feed&awCollectionId=c80b603a-35e1-4531-9f82-ac7d54df004d&awEpisodeId=20ebf798-2d0d-48e6-b1d6-34eaaaeddda2&feed=jZLi00b4",
+      "type": "audio/mpeg",
+      "length": "56011109",
+      "duration": "00:57:50",
+      "date": 1796850000000,
+      "image": "https://image.simplecastcdn.com/images/96792a27-13c3-40ce-b933-36bdb43a299e/b27b4b9b-bfa4-4e68-9b36-5e2f6bddee1c/3000x3000/sxmcovertrumpconlaw3000x3000final.jpg?aid=rss_feed",
+      "description": "How the filibuster—which is not in the Constitution—has ruined the Senate, and what Democrats can do about it. Hosted by Simplecast, an AdsWizz company. See pcm.adswizz.com for information about our collection and use of personal data for advertising."
     }
   ],
-  "orderStamp": 1796843782299
+  "orderStamp": 1796891359384
 }
